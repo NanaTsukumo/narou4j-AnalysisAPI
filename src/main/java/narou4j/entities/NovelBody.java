@@ -1,10 +1,22 @@
 package narou4j.entities;
 
+/**
+ * 小説の本文と目次情報を保持するエンティティクラス.
+ * <p>
+ * 小説の各話のタイトル、ページ番号、本文を保持します。
+ * また、章見出し（チャプター）かどうかのフラグも持ちます。
+ * </p>
+ */
 public class NovelBody {
+    /** 小説コード */
     private String ncode;
+    /** 話または章のタイトル */
     private String title;
+    /** ページ番号 */
     private int page;
+    /** 本文（HTML整形済み） */
     private String body;
+    /** 章見出しかどうかのフラグ */
     private boolean isChapter = false;
 
     public String getNcode() {

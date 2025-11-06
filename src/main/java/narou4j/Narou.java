@@ -15,6 +15,22 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 「小説家になろう」APIのメインクラス.
+ * <p>
+ * 小説情報の検索、取得、本文取得などの機能を提供します。
+ * GetParameter4Narouを継承しているため、各種検索パラメータの設定が可能です。
+ * </p>
+ * <p>
+ * 使用例:
+ * <pre>
+ * Narou narou = new Narou();
+ * narou.setSearchWord("なろう");
+ * narou.setLim(50);
+ * List&lt;Novel&gt; novels = narou.getNovels();
+ * </pre>
+ * </p>
+ */
 public class Narou extends GetParameter4Narou {
 
     public static void main(String[] args) {
@@ -40,8 +56,15 @@ public class Narou extends GetParameter4Narou {
         }
     }
 
+    /** なろうAPIとのHTTP通信を行うクライアント */
     private NarouApiClient client;
 
+    /**
+     * コンストラクタ.
+     * <p>
+     * デフォルトでJSON形式での出力とgzip圧縮レベル5を設定します。
+     * </p>
+     */
     public Narou() {
         params.put("out", "json");
         setGzip(5);
@@ -209,12 +232,17 @@ public class Narou extends GetParameter4Narou {
 
     /**
      * 指定した小説の全てのページの本文を含む目次を取得します
+     * <p>
+     * 注意: 話数が多い小説の場合、全ての本文を取得するために
+     * 複数回のHTTPリクエストが逐次的に実行されるため、処理時間がかかります。
+     * </p>
      *
      * @param ncode String 小説コード
      * @return NovelBody list {@link NovelBody}
      */
     public List<NovelBody> getNovelBodyAll(String ncode) throws IOException {
         ArrayList<NovelBody> list = new ArrayList<>(getNovelTable(ncode));
+        // 各話の本文を順次取得（同期的な処理）
         for (NovelBody body : list) {
             if (!body.isChapter()) {
                 body.setBody(getNovelBody(ncode, body.getPage()).getBody());

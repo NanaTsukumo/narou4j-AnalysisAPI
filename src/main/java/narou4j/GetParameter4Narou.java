@@ -6,22 +6,50 @@ import narou4j.exception.NarouOutOfRangeException;
 
 import java.util.*;
 
+/**
+ * 小説検索APIのパラメータを構築するためのビルダークラス.
+ * <p>
+ * 検索条件（キーワード、ジャンル、文字数など）を設定し、
+ * なろうAPIのクエリパラメータとして使用できる形式に変換します。
+ * </p>
+ */
 public class GetParameter4Narou {
+    /** APIリクエスト用のパラメータマップ */
     Map<String, String> params = new HashMap<>();
+    /** gzip圧縮の有効/無効フラグ */
     boolean isGzip = true;
 
+    /** 出力項目の指定セット */
     private Set<OfParam> ofParamSet = new HashSet<>();
+    /** 検索対象の大ジャンルセット */
     private Set<NovelBigGenre> novelBigGenreSet = new TreeSet<>();
+    /** 除外する大ジャンルセット */
     private Set<NovelBigGenre> notNovelBigGenreSet = new TreeSet<>();
+    /** 検索対象のジャンルセット */
     private Set<NovelGenre> novelGenreSet = new TreeSet<>();
+    /** 除外するジャンルセット */
     private Set<NovelGenre> notNovelGenreSet = new TreeSet<>();
+    /** 検索対象のユーザIDセット */
     private Set<Integer> userIdSet = new TreeSet<>();
+    /** 検索対象のNコードセット */
     private Set<String> ncodeSet = new TreeSet<>();
 
+    /**
+     * セットが空かどうかを判定します.
+     * @param set 判定するセット
+     * @return 空の場合true
+     */
     boolean isSetEmpty(Set set) {
         return set.size() <= 0;
     }
 
+    /**
+     * セットされた全てのパラメータをparamsマップに追加します.
+     * <p>
+     * 各種セット（ジャンル、ユーザID、Nコードなど）を文字列に変換し、
+     * クエリパラメータとして使用できる形式に整形します。
+     * </p>
+     */
     void setAllParams() {
         if (!isSetEmpty(ofParamSet)) {
             params.put("of", getOfParam());

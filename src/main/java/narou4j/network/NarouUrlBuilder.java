@@ -2,6 +2,13 @@ package narou4j.network;
 
 import okhttp3.HttpUrl;
 
+/**
+ * なろうAPIの各エンドポイントのURLを構築するビルダークラス.
+ * <p>
+ * 小説検索API、ランキングAPI、小説本文取得など、
+ * 各種APIエンドポイントのベースURLを生成します。
+ * </p>
+ */
 public class NarouUrlBuilder {
     private static final String SCHEME = "http";
     private static final String API_HOST = "api.syosetu.com";

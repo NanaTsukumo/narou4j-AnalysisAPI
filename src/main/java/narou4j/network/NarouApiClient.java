@@ -6,8 +6,21 @@ import okhttp3.*;
 import java.io.IOException;
 import java.util.Map;
 
+/**
+ * なろうAPIへのHTTPリクエストを実行するクライアントクラス.
+ * <p>
+ * OkHttpClientを使用して、小説検索、ランキング取得、
+ * 小説本文取得などのHTTP通信を行います。
+ * </p>
+ * <p>
+ * 注意: 現在の実装では、OkHttpClientのインスタンスが
+ * デフォルト設定で使用されており、コネクションプールや
+ * タイムアウトなどの最適化は行われていません。
+ * </p>
+ */
 public class NarouApiClient {
 
+    /** HTTPリクエストを実行するOkHttpClientインスタンス */
     private OkHttpClient client = new OkHttpClient();
 
     /**
@@ -76,12 +89,24 @@ public class NarouApiClient {
         return enqueue(NarouUrlBuilder.buildNovelTableUrl(ncode).addPathSegment(String.valueOf(page)));
     }
 
+    /**
+     * HTTP GETリクエストを同期的に実行します.
+     * <p>
+     * 指定されたURLビルダーからURLを構築し、
+     * HTTP GETリクエストを実行してレスポンスを返します。
+     * </p>
+     *
+     * @param builder HttpUrl.Builder URLビルダー
+     * @return Response HTTPレスポンス
+     * @throws IOException 通信エラーが発生した場合
+     */
     private Response enqueue(HttpUrl.Builder builder) throws IOException {
         Request request = new Request.Builder()
                 .url(builder.build())
                 .get().build();
 
         Call call = client.newCall(request);
+        // 同期的にリクエストを実行
         return call.execute();
     }
 }

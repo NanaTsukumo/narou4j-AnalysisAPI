@@ -9,6 +9,17 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * 小説情報を保持するエンティティクラス.
+ * <p>
+ * なろうAPIから返される小説の詳細情報をマッピングします。
+ * タイトル、作者、あらすじ、ジャンル、文字数、評価などの情報を含みます。
+ * </p>
+ * <p>
+ * Jacksonによる自動マッピングを使用しており、
+ * 未知のフィールドは無視されます（@JsonIgnoreProperties）。
+ * </p>
+ */
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class Novel implements Serializable{
     private int allcount;
